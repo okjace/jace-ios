@@ -1,0 +1,67 @@
+# Builds an unsigned Jace.ipa on a GitHub Mac runner when a version tag (v1.2.3) is pushed,
+# attaches it to a GitHub release, and adds the version to the SideStore/AltStore source
+# (altstore/source.json), so phones with the source added see the update.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Version from tag
+        id: v
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then VERSION="0.0.${GITHUB_RUN_NUMBER}"; fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Generate the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build (unsigned)
+        run: |
+          xcodebuild -project Jace.xcodeproj -scheme Jace -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            MARKETING_VERSION=${{ steps.v.outputs.version }} CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package Jace.ipa
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Jace.app Payload/
+          zip -qry Jace.ipa Payload
+          ls -l Jace.ipa
+
+      - name: Publish the GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Jace.ipa --title "Jace for iPhone ${{ steps.v.outputs.version }}" \
+            --notes "Install or update through SideStore or AltStore (add the source: https://raw.githubusercontent.com/${{ github.repository }}/main/altstore/source.json)."
+
+      - name: Add the version to the SideStore/AltStore source
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          python3 scripts/add_version.py altstore/source.json "${{ steps.v.outputs.version }}" \
+            "https://github.com/${{ github.repository }}/releases/download/$GITHUB_REF_NAME/Jace.ipa" \
+            "$(stat -f%z Jace.ipa)" "$(git tag -l --format='%(contents:subject)' "$GITHUB_REF_NAME")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main && git checkout main
+          git add altstore/source.json
+          git commit -m "Add Jace for iPhone ${{ steps.v.outputs.version }} to the source"
+          git push origin main

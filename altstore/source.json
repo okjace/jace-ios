@@ -1,0 +1,24 @@
+{
+  "name": "Jace",
+  "identifier": "company.jace.source",
+  "subtitle": "Jace's apps for iPhone",
+  "description": "Jace for iPhone: all of Jace's apps in one place, signed in with your Jace account.",
+  "iconURL": "https://jace.company/logo-512.png",
+  "website": "https://jace.company",
+  "tintColor": "#3ddc84",
+  "apps": [
+    {
+      "name": "Jace",
+      "bundleIdentifier": "company.jace.hub",
+      "developerName": "Jace",
+      "subtitle": "All of Jace's apps, one sign-in.",
+      "localizedDescription": "Open Jace's apps (Jace Games, Jace Social, Jace Recipes and more) inside one app, signed in with your Jace account. Add any of them to your Home Screen as web apps: they don't count toward iOS's sideloaded-app limit and never expire.",
+      "iconURL": "https://raw.githubusercontent.com/okjace/jace-ios/main/Jace/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "tintColor": "#3ddc84",
+      "category": "utilities",
+      "appPermissions": { "entitlements": [], "privacy": {} },
+      "versions": []
+    }
+  ],
+  "news": []
+}
