@@ -16,8 +16,21 @@
       "iconURL": "https://raw.githubusercontent.com/okjace/jace-ios/main/Jace/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "tintColor": "#3ddc84",
       "category": "utilities",
-      "appPermissions": { "entitlements": [], "privacy": {} },
-      "versions": []
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1.0.0",
+          "date": "2026-12-09T22:14:24Z",
+          "localizedDescription": "Jace for iPhone 1.0.0",
+          "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.0.0/Jace.ipa",
+          "size": 158424,
+          "minOSVersion": "16.0"
+        }
+      ]
     }
   ],
   "news": []
