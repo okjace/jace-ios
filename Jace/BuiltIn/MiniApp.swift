@@ -30,5 +30,6 @@ enum BuiltInApps {
     static let all: [MiniApp] = [
         NotesApp.app,
         OneClientApp.app,
+        JaceMediaApp.app,
     ]
 }

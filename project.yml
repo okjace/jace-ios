@@ -23,6 +23,11 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIUserInterfaceStyle: Dark
+        # Jace Media: going live (camera, microphone), uploading (photos), picture in picture (audio).
+        NSCameraUsageDescription: Jace Media uses the camera when you go live.
+        NSMicrophoneUsageDescription: Jace Media uses the microphone when you go live.
+        NSPhotoLibraryUsageDescription: Jace Media lets you pick a video or picture to upload or post.
+        UIBackgroundModes: [audio]
         CFBundleURLTypes:
           - CFBundleURLName: company.jace.hub
             CFBundleURLSchemes: [company.jace.hub]
