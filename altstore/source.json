@@ -23,6 +23,14 @@
       },
       "versions": [
         {
+          "version": "1.4.1",
+          "date": "2026-12-10T01:40:16Z",
+          "localizedDescription": "Remove the home bar: leave an app by closing Jace from the app switcher",
+          "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.4.1/Jace.ipa",
+          "size": 1490467,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "1.4.0",
           "date": "2026-12-10T01:31:12Z",
           "localizedDescription": "Jace Media: fix two build errors",
@@ -55,11 +63,11 @@
           "minOSVersion": "16.0"
         }
       ],
-      "version": "1.4.0",
-      "versionDate": "2026-12-10T01:31:12Z",
-      "versionDescription": "Jace Media: fix two build errors",
-      "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.4.0/Jace.ipa",
-      "size": 1498257,
+      "version": "1.4.1",
+      "versionDate": "2026-12-10T01:40:16Z",
+      "versionDescription": "Remove the home bar: leave an app by closing Jace from the app switcher",
+      "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.4.1/Jace.ipa",
+      "size": 1490467,
       "permissions": [],
       "screenshotURLs": []
     }
