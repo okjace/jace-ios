@@ -12,7 +12,7 @@ struct MiniApp: Identifiable {
     /// The icon's background colour.
     let color: Color
     let description: String
-    /// The app's first screen. It gets the whole screen; Jace adds only the home bar at the bottom.
+    /// The app's first screen. It gets the whole screen.
     let makeView: () -> AnyView
 
     init<V: View>(id: String, name: String, symbol: String, color: Color, description: String, @ViewBuilder view: @escaping () -> V) {

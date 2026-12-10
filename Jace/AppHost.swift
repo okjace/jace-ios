@@ -55,7 +55,7 @@ final class AppHost: ObservableObject {
     func isRunning(_ id: String) -> Bool { running.contains { $0.id == id } }
 }
 
-/// Every running app, stacked; only the active one is visible and touchable.
+/// The open app, full screen over Jace's home screen.
 struct RunningAppsLayer: View {
     @EnvironmentObject private var host: AppHost
 
@@ -73,40 +73,18 @@ struct RunningAppsLayer: View {
     }
 }
 
-/// One app, full screen, with a home bar to go back to Jace's home screen.
+/// One app, full screen like a standalone app. There's no way back inside Jace on purpose:
+/// to leave, close Jace from the app switcher; reopening it starts on Jace's home screen.
 private struct AppWindow: View {
     let item: LaunchItem
-    @EnvironmentObject private var host: AppHost
-    @State private var drag: CGFloat = 0
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack {
             Color.black.ignoresSafeArea()
-            Group {
-                switch item {
-                case .native(let app): app.makeView()
-                case .web(let app): WebAppContent(url: app.url).ignoresSafeArea(edges: .bottom)
-                }
+            switch item {
+            case .native(let app): app.makeView()
+            case .web(let app): WebAppContent(url: app.url).ignoresSafeArea(edges: .bottom)
             }
-            .offset(y: min(0, drag) / 3)
-
-            // The home bar: swipe up (or tap) to go home.
-            Capsule()
-                .fill(.white.opacity(0.55))
-                .frame(width: 134, height: 5)
-                .padding(.top, 14).padding(.bottom, 6).padding(.horizontal, 40)
-                .contentShape(Rectangle())
-                .gesture(
-                    DragGesture(minimumDistance: 4)
-                        .onChanged { drag = $0.translation.height }
-                        .onEnded { value in
-                            if value.translation.height < -50 || value.predictedEndTranslation.height < -120 { host.goHome() }
-                            withAnimation(.spring()) { drag = 0 }
-                        }
-                )
-                .onTapGesture { host.goHome() }
-                .accessibilityLabel("Go to Jace home")
-                .accessibilityAddTraits(.isButton)
         }
     }
 }

@@ -1,6 +1,6 @@
 # Adding an app to Jace for iPhone
 
-Jace for iPhone has its own home screen. Every app on it opens full screen like a standalone app (no browser bars), keeps running in the background, and closes back to Jace with the home bar. People can also long-press any app to add it to the iPhone's Home Screen; those icons open the app inside Jace, so they never count toward iOS's sideloaded-app limit.
+Jace for iPhone has its own home screen. Every app on it opens full screen like a standalone app (no browser bars); to leave it, people close Jace from the app switcher and reopen it. People can also long-press any app to add it to the iPhone's Home Screen; those icons open the app inside Jace, so they never count toward iOS's sideloaded-app limit.
 
 There are two kinds of apps.
 
@@ -26,7 +26,7 @@ If the app runs on the web, it shows up automatically. Jace lists every project 
            color: .purple,              // the icon's background
            description: "What it does."
        ) {
-           MyAppRootView()              // gets the whole screen; Jace adds only the home bar
+           MyAppRootView()              // gets the whole screen
        }
    }
    ```
