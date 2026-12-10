@@ -508,7 +508,7 @@ struct JMShortPage: View {
             Color.black
             if let model, !active {
                 // The next Short getting ready underneath its picture.
-                PlayerSurface(model: model)
+                JMPlayerSurface(model: model)
                 JMThumb(url: video.thumbURL, ratio: 9 / 16)
             } else if active, let model {
                 JMPlayerSurface(model: model)
