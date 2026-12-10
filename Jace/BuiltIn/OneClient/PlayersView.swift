@@ -36,6 +36,8 @@ struct PlayersView: View {
 
             Color.clear.frame(height: 24).listRowBackground(Color.clear)
         }
+        .scrollContentBackground(.hidden)
+        .background(OneClientBackdrop())
         .navigationTitle("Players")
         .navigationDestination(isPresented: $searching) {
             PlayerDetailView(name: cleaned, remember: remember)

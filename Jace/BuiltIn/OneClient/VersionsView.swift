@@ -30,6 +30,8 @@ struct VersionsView: View {
 
             Color.clear.frame(height: 24).listRowBackground(Color.clear)
         }
+        .scrollContentBackground(.hidden)
+        .background(OneClientBackdrop())
         .navigationTitle("Minecraft versions")
         .searchable(text: $search, prompt: "Version")
         .refreshable { await load() }

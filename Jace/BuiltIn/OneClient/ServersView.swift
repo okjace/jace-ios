@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Saved servers, each checked when the screen opens and on pull to refresh.
 struct ServersView: View {
-    @StateObject private var model = ServersModel()
+    @ObservedObject private var model = ServersModel.shared
     @State private var adding = false
     @State private var newAddress = ""
 
@@ -24,6 +24,8 @@ struct ServersView: View {
 
             Color.clear.frame(height: 24).listRowBackground(Color.clear)
         }
+        .scrollContentBackground(.hidden)
+        .background(OneClientBackdrop())
         .navigationTitle("Servers")
         .refreshable { await model.refreshAll() }
         .task { await model.refreshAll() }
@@ -56,10 +58,12 @@ enum PingResult {
 
 @MainActor
 final class ServersModel: ObservableObject {
+    static let shared = ServersModel()
+
     @Published private(set) var servers: [String]
     @Published private(set) var results: [String: PingResult] = [:]
 
-    init() {
+    private init() {
         servers = OneClientStore.load("servers", as: [String].self) ?? []
     }
 
@@ -69,6 +73,12 @@ final class ServersModel: ObservableObject {
         servers.append(trimmed)
         OneClientStore.save(servers, "servers")
         await refresh(trimmed)
+    }
+
+    func removeAll() {
+        servers = []
+        results = [:]
+        OneClientStore.save(servers, "servers")
     }
 
     func remove(at offsets: IndexSet) {

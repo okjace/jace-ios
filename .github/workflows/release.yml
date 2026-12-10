@@ -26,6 +26,12 @@ jobs:
           if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then VERSION="0.0.${GITHUB_RUN_NUMBER}"; fi
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      - name: Use the newest Xcode (Liquid Glass needs Xcode 26)
+        run: |
+          newest=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1 || true)
+          if [ -n "$newest" ]; then sudo xcode-select -s "$newest"; fi
+          xcodebuild -version
+
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
