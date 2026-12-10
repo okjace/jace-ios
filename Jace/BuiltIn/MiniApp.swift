@@ -29,5 +29,6 @@ enum BuiltInApps {
     /// Every built-in app, in home screen order.
     static let all: [MiniApp] = [
         NotesApp.app,
+        OneClientApp.app,
     ]
 }
