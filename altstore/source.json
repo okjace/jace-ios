@@ -23,6 +23,14 @@
       },
       "versions": [
         {
+          "version": "1.4.0",
+          "date": "2026-12-10T01:31:12Z",
+          "localizedDescription": "Jace Media: fix two build errors",
+          "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.4.0/Jace.ipa",
+          "size": 1498257,
+          "minOSVersion": "16.0"
+        },
+        {
           "version": "1.3.0",
           "date": "2026-12-10T01:07:55Z",
           "localizedDescription": "OneClient: fix a type nested in a generic function",
@@ -47,11 +55,11 @@
           "minOSVersion": "16.0"
         }
       ],
-      "version": "1.3.0",
-      "versionDate": "2026-12-10T01:07:55Z",
-      "versionDescription": "OneClient: fix a type nested in a generic function",
-      "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.3.0/Jace.ipa",
-      "size": 641098,
+      "version": "1.4.0",
+      "versionDate": "2026-12-10T01:31:12Z",
+      "versionDescription": "Jace Media: fix two build errors",
+      "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.4.0/Jace.ipa",
+      "size": 1498257,
       "permissions": [],
       "screenshotURLs": []
     }
