@@ -2,8 +2,8 @@
 
 All of Jace's apps in one iPhone app, signed in with your Jace account.
 
-- **Apps:** Jace's apps that run on the web (Jace Games, Jace Social, Jace Recipes…), opened full screen inside Jace. The list comes from https://jace.company/api/apps, so new apps show up without an update.
-- **Add to Home Screen:** gives any of them its own Home Screen icon. These are web apps (Web Clips, installed with a profile from https://jace.company/api/ios/webclip), so they don't count toward iOS's 3-app sideload limit and never expire. Remove them in Settings → General → VPN & Device Management.
+- **Jace's own home screen:** built-in native apps (like Notes) and Jace's web apps (Jace Games, Jace Social, Jace Recipes…; listed from https://jace.company/api/apps, so new ones show up without an update). Each opens full screen like a standalone app, keeps running in the background, and closes with the home bar. To add one, see [ADDING_APPS.md](ADDING_APPS.md).
+- **Add to Home Screen:** long-press any app to give it its own iPhone Home Screen icon that opens it inside Jace. These are Web Clips (installed with a profile from https://jace.company/api/ios/webclip), not separate apps, so they don't count toward iOS's 3-app sideload limit and never expire. Remove them in Settings → General → VPN & Device Management.
 - **Your Jace account:** linked with "Sign in with Jace" (OAuth 2.0 + PKCE, no secret in the app); the token is kept in the Keychain.
 
 ## Install with SideStore or AltStore

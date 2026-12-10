@@ -37,66 +37,74 @@ struct LinkAccountView: View {
     }
 }
 
-/// Jace's apps: tap to open inside Jace, or add one to the Home Screen.
-struct AppsView: View {
+/// Jace's home screen: the built-in apps and Jace's web apps. Tap to open one full screen
+/// (like a standalone app), or long-press to add it to the iPhone's Home Screen.
+struct LauncherView: View {
     @EnvironmentObject private var catalog: Catalog
+    @EnvironmentObject private var host: AppHost
     @Environment(\.openURL) private var openURL
-    @State private var open: CatalogApp?
 
-    private let columns = [GridItem(.adaptive(minimum: 96), spacing: 18)]
+    private let columns = [GridItem(.adaptive(minimum: 78), spacing: 14)]
+
+    private var items: [LaunchItem] {
+        BuiltInApps.all.map(LaunchItem.native) + catalog.apps.map(LaunchItem.web)
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 if let error = catalog.error {
-                    Text(error).foregroundStyle(.secondary).padding()
+                    Text(error).font(.footnote).foregroundStyle(.secondary).padding()
                 }
-                LazyVGrid(columns: columns, spacing: 22) {
-                    ForEach(catalog.apps) { app in
-                        Button { open = app } label: { AppIcon(app: app) }
+                LazyVGrid(columns: columns, spacing: 24) {
+                    ForEach(items) { item in
+                        Button { host.open(item) } label: { LaunchIcon(item: item, running: host.isRunning(item.id)) }
                             .buttonStyle(.plain)
                             .contextMenu {
-                                Button { open = app } label: { Label("Open", systemImage: "arrow.up.forward.app") }
-                                Button { openURL(app.homeScreenURL) } label: { Label("Add to Home Screen", systemImage: "plus.app") }
+                                Button { host.open(item) } label: { Label("Open", systemImage: "arrow.up.forward.app") }
+                                Button { openURL(item.homeScreenURL) } label: { Label("Add to Home Screen", systemImage: "plus.app") }
+                                if host.isRunning(item.id) {
+                                    Button(role: .destructive) { host.close(item.id) } label: { Label("Close app", systemImage: "xmark.circle") }
+                                }
                             }
                     }
                 }
-                .padding(20)
-                if !catalog.apps.isEmpty {
-                    VStack(spacing: 6) {
-                        Button { openURL(Catalog.allHomeScreenURL) } label: {
-                            Label("Add all to Home Screen", systemImage: "square.grid.2x2")
-                        }
-                        Text("Home Screen icons are web apps: they don't count toward iOS's sideloaded-app limit and never expire. Safari asks you to allow them, then install them in Settings → Profile Downloaded.")
-                            .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
-                    }
-                    .padding(.horizontal, 24).padding(.bottom, 32)
-                }
+                .padding(.horizontal, 20).padding(.vertical, 16)
+                Text("Long-press an app to add it to your iPhone's Home Screen. Those icons open the app inside Jace, so they don't count toward the sideloaded-app limit.")
+                    .font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                    .padding(.horizontal, 28).padding(.bottom, 32)
             }
             .refreshable { await catalog.load() }
-            .navigationTitle("Apps")
-            .fullScreenCover(item: $open) { WebAppView(app: $0) }
+            .navigationTitle("Jace")
         }
         .task { if catalog.apps.isEmpty { await catalog.load() } }
     }
 }
 
-private struct AppIcon: View {
-    let app: CatalogApp
+private struct LaunchIcon: View {
+    let item: LaunchItem
+    let running: Bool
 
     var body: some View {
-        VStack(spacing: 8) {
-            AsyncImage(url: app.iconUrl) { image in
-                image.resizable().scaledToFill()
-            } placeholder: {
-                ZStack {
-                    accent.opacity(0.25)
-                    Text(String(app.name.prefix(1))).font(.title.bold())
+        VStack(spacing: 6) {
+            Group {
+                switch item {
+                case .native(let app):
+                    ZStack {
+                        app.color
+                        Image(systemName: app.symbol).font(.system(size: 28, weight: .semibold)).foregroundStyle(.white)
+                    }
+                case .web(let app):
+                    AsyncImage(url: app.iconUrl) { $0.resizable().scaledToFill() } placeholder: {
+                        ZStack { accent.opacity(0.25); Text(String(app.name.prefix(1))).font(.title.bold()) }
+                    }
                 }
             }
-            .frame(width: 64, height: 64)
-            .clipShape(RoundedRectangle(cornerRadius: 15, style: .continuous))
-            Text(app.name).font(.caption).lineLimit(1)
+            .frame(width: 62, height: 62)
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
+            Text(item.name).font(.caption2).lineLimit(1)
+            Circle().fill(running ? Color.white.opacity(0.7) : .clear).frame(width: 4, height: 4)
         }
     }
 }
