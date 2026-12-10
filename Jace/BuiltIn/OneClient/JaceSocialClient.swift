@@ -273,6 +273,7 @@ final class JaceSocialClient: NSObject, ObservableObject {
     // MARK: HTTP
 
     private struct Empty: Decodable {}
+    private struct Problem: Decodable { let error: String }
     private struct RespondBody: Encodable { let uuid: String; let accept: Bool }
     private struct SendBody: Encodable { let to: String; let body: String }
 
@@ -304,7 +305,6 @@ final class JaceSocialClient: NSObject, ObservableObject {
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         if status == 401 && signedIn { throw Failure.signedOut }
         guard (200..<300).contains(status) else {
-            struct Problem: Decodable { let error: String }
             throw Failure.server((try? JSONDecoder().decode(Problem.self, from: data))?.error ?? "Jace Social had a problem. Try again.")
         }
         if T.self == Empty.self { return Empty() as! T }
