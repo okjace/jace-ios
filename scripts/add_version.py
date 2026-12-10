@@ -12,15 +12,17 @@ with open(path) as f:
     source = json.load(f)
 app = source["apps"][0]
 app["versions"] = [v for v in app.get("versions", []) if v.get("version") != version]
+date = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 app["versions"].insert(0, {
     "version": version,
-    "buildVersion": version,
-    "date": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "date": date,
     "localizedDescription": notes,
     "downloadURL": url,
     "size": int(size),
     "minOSVersion": "16.0",
 })
+# SideStore still reads the older layout: the latest version's details on the app itself.
+app.update({"version": version, "versionDate": date, "versionDescription": notes, "downloadURL": url, "size": int(size)})
 with open(path, "w") as f:
     json.dump(source, f, indent=2)
     f.write("\n")

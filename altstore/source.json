@@ -1,6 +1,7 @@
 {
   "name": "Jace",
   "identifier": "company.jace.source",
+  "sourceURL": "https://raw.githubusercontent.com/okjace/jace-ios/main/altstore/source.json",
   "subtitle": "Jace's apps for iPhone",
   "description": "Jace for iPhone: all of Jace's apps in one place, signed in with your Jace account.",
   "iconURL": "https://jace.company/logo-512.png",
@@ -23,14 +24,20 @@
       "versions": [
         {
           "version": "1.0.0",
-          "buildVersion": "1.0.0",
           "date": "2026-12-09T22:14:24Z",
           "localizedDescription": "Jace for iPhone 1.0.0",
           "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.0.0/Jace.ipa",
           "size": 158424,
           "minOSVersion": "16.0"
         }
-      ]
+      ],
+      "version": "1.0.0",
+      "versionDate": "2026-12-09T22:14:24Z",
+      "versionDescription": "Jace for iPhone 1.0.0",
+      "downloadURL": "https://github.com/okjace/jace-ios/releases/download/v1.0.0/Jace.ipa",
+      "size": 158424,
+      "permissions": [],
+      "screenshotURLs": []
     }
   ],
   "news": []
