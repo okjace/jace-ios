@@ -5,11 +5,19 @@ options:
   bundleIdPrefix: company.jace
   deploymentTarget:
     iOS: "16.0"
+packages:
+  # Jace Social (the native app, in Liquid Glass), shared with Jace Social for iPhone.
+  # Its Package.swift is at the root of github.com/okjace/jace-social. Brings WebRTC (calls) with it.
+  JaceSocialKit:
+    url: https://github.com/okjace/jace-social
+    branch: claude/ios-liquid-glass-3b28a6
 targets:
   Jace:
     type: application
     platform: iOS
     sources: [Jace]
+    dependencies:
+      - package: JaceSocialKit
     info:
       path: Jace/Info.plist
       properties:
@@ -24,10 +32,11 @@ targets:
         UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
         UIUserInterfaceStyle: Dark
         # Jace Media: going live (camera, microphone), uploading (photos), picture in picture (audio).
-        NSCameraUsageDescription: Jace Media uses the camera when you go live.
-        NSMicrophoneUsageDescription: Jace Media uses the microphone when you go live.
-        NSPhotoLibraryUsageDescription: Jace Media lets you pick a video or picture to upload or post.
-        UIBackgroundModes: [audio]
+        # Jace Social: calls and voice channels (microphone, camera, staying connected in the background), photos in chat.
+        NSCameraUsageDescription: Jace uses the camera when you go live in Jace Media or turn it on in a Jace Social call.
+        NSMicrophoneUsageDescription: Jace uses the microphone when you go live in Jace Media and for Jace Social calls and voice channels.
+        NSPhotoLibraryUsageDescription: Jace lets you pick photos and videos to upload, post or send in chat.
+        UIBackgroundModes: [audio, voip]
         CFBundleURLTypes:
           - CFBundleURLName: company.jace.hub
             CFBundleURLSchemes: [company.jace.hub]
