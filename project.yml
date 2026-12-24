@@ -10,7 +10,7 @@ packages:
   # Its Package.swift is at the root of github.com/okjace/jace-social. Brings WebRTC (calls) with it.
   JaceSocialKit:
     url: https://github.com/okjace/jace-social
-    branch: claude/ios-liquid-glass-3b28a6
+    branch: main
 targets:
   Jace:
     type: application
