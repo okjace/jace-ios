@@ -47,7 +47,8 @@ struct LauncherView: View {
     private let columns = [GridItem(.adaptive(minimum: 78), spacing: 14)]
 
     private var items: [LaunchItem] {
-        BuiltInApps.all.map(LaunchItem.native) + catalog.apps.map(LaunchItem.web)
+        let replaced = Set(BuiltInApps.all.compactMap(\.replacesWebHost))
+        return BuiltInApps.all.map(LaunchItem.native) + catalog.apps.filter { !replaced.contains($0.url.host ?? "") }.map(LaunchItem.web)
     }
 
     var body: some View {
